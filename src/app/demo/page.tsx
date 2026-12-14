@@ -217,12 +217,12 @@ export default function DemoPage() {
                 >
                   Reiniciar demo
                 </Button>
-                <Button
-                  render={<Link href="/" />}
-                  className="rounded-full bg-primary px-6 font-bold text-primary-foreground hover:bg-[#ffd76a]"
+                <Link
+                  href="/"
+                  className="inline-flex h-8 items-center rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground transition hover:bg-[#ffd76a]"
                 >
                   Volver al landing
-                </Button>
+                </Link>
               </div>
             </div>
           )}

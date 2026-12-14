@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 
 export function SiteNav() {
   return (
@@ -18,12 +17,12 @@ export function SiteNav() {
           Google
         </a>
       </nav>
-      <Button
-        render={<Link href="/demo" />}
-        className="rounded-full bg-primary px-5 font-bold text-primary-foreground hover:bg-[#ffd76a]"
+      <Link
+        href="/demo"
+        className="inline-flex h-9 items-center rounded-full bg-primary px-5 text-sm font-bold text-primary-foreground transition hover:bg-[#ffd76a]"
       >
         Probar el flujo
-      </Button>
+      </Link>
     </header>
   );
 }

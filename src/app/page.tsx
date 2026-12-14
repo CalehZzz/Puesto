@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { SiteNav } from "@/components/site-nav";
 
 export default function HomePage() {
@@ -20,13 +19,12 @@ export default function HomePage() {
             Wompi y Boxful ya van incluidos. Inventario, pedidos y páginas de producto listas para Google — sin pelearte con APIs.
           </p>
           <div className="animate-rise-delay-3 mt-8 flex flex-wrap items-center gap-3">
-            <Button
-              render={<Link href="/demo" />}
-              size="lg"
-              className="rounded-full bg-primary px-7 text-base font-extrabold text-primary-foreground hover:bg-[#ffd76a]"
+            <Link
+              href="/demo"
+              className="inline-flex h-11 items-center rounded-full bg-primary px-7 text-base font-extrabold text-primary-foreground transition hover:bg-[#ffd76a]"
             >
               Ver cómo se ve el alta
-            </Button>
+            </Link>
             <a
               href="#dominio"
               className="rounded-full border border-border px-6 py-2.5 text-sm font-semibold text-foreground/90 transition hover:bg-white/5"
@@ -185,13 +183,12 @@ https://acta.sv/sitemap.xml
           <p className="mt-3 max-w-lg text-muted-foreground">
             Todavía no hay backend ni cuentas reales. Tocá el flujo de alta para sentir cómo se vería crear una tienda.
           </p>
-          <Button
-            render={<Link href="/demo" />}
-            size="lg"
-            className="mt-8 rounded-full bg-primary px-7 font-extrabold text-primary-foreground hover:bg-[#ffd76a]"
+          <Link
+            href="/demo"
+            className="mt-8 inline-flex h-11 items-center rounded-full bg-primary px-7 font-extrabold text-primary-foreground transition hover:bg-[#ffd76a]"
           >
             Abrir demo interactiva
-          </Button>
+          </Link>
         </div>
       </section>
 

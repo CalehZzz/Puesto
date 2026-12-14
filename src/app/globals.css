@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-ink: var(--ink);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  --background: #08111f;
+  --foreground: #f4f1e8;
+  --card: #0f1a2c;
+  --card-foreground: #f4f1e8;
+  --popover: #0f1a2c;
+  --popover-foreground: #f4f1e8;
+  --primary: #f0c24b;
+  --primary-foreground: #101820;
+  --secondary: #152338;
+  --secondary-foreground: #f4f1e8;
+  --muted: #152338;
+  --muted-foreground: #9aabbf;
+  --accent: #1a2d48;
+  --accent-foreground: #f4f1e8;
+  --destructive: #ef5b5b;
+  --border: rgba(244, 241, 232, 0.12);
+  --input: rgba(244, 241, 232, 0.14);
+  --ring: #f0c24b;
+  --gold: #f0c24b;
+  --gold-soft: rgba(240, 194, 75, 0.16);
+  --ink: #08111f;
+  --chart-1: #f0c24b;
+  --chart-2: #5ec8c0;
+  --chart-3: #9aabbf;
+  --chart-4: #ef5b5b;
+  --chart-5: #7aa2ff;
+  --radius: 0.9rem;
+  --sidebar: #0f1a2c;
+  --sidebar-foreground: #f4f1e8;
+  --sidebar-primary: #f0c24b;
+  --sidebar-primary-foreground: #101820;
+  --sidebar-accent: #152338;
+  --sidebar-accent-foreground: #f4f1e8;
+  --sidebar-border: rgba(244, 241, 232, 0.12);
+  --sidebar-ring: #f0c24b;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image:
+      radial-gradient(1200px 600px at 80% -10%, rgba(240, 194, 75, 0.18), transparent 55%),
+      radial-gradient(900px 500px at -10% 20%, rgba(94, 200, 192, 0.12), transparent 50%),
+      linear-gradient(180deg, #08111f 0%, #0a1526 45%, #08111f 100%);
+    background-attachment: fixed;
+  }
+  html {
+    @apply font-sans scroll-smooth;
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+.animate-rise {
+  animation: rise 0.7s ease-out both;
+}
+.animate-rise-delay-1 { animation: rise 0.7s ease-out 0.12s both; }
+.animate-rise-delay-2 { animation: rise 0.7s ease-out 0.24s both; }
+.animate-rise-delay-3 { animation: rise 0.7s ease-out 0.36s both; }
+.animate-floaty {
+  animation: floaty 5.5s ease-in-out infinite;
+}
+.gold-sheen {
+  background: linear-gradient(110deg, #f0c24b, #ffe9a8 40%, #d4a017 75%, #f0c24b);
+  background-size: 200% 100%;
+  animation: shimmer 4s linear infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

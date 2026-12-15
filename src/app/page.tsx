@@ -20,17 +20,17 @@ export default function HomePage() {
           </p>
           <div className="animate-rise-delay-3 mt-8 flex flex-wrap items-center gap-3">
             <Link
-              href="/demo"
+              href="/entrar"
               className="inline-flex h-11 items-center rounded-full bg-primary px-7 text-base font-extrabold text-primary-foreground transition hover:bg-[#ffd76a]"
             >
-              Ver cómo se ve el alta
+              Crear mi tienda
             </Link>
-            <a
-              href="#dominio"
+            <Link
+              href="/demo"
               className="rounded-full border border-border px-6 py-2.5 text-sm font-semibold text-foreground/90 transition hover:bg-white/5"
             >
-              Dominio tipo acta.sv
-            </a>
+              Ver demo rápida
+            </Link>
           </div>
         </div>
 
@@ -178,22 +178,22 @@ https://acta.sv/sitemap.xml
       <section className="mx-auto w-full max-w-6xl px-5 pb-24 md:px-8">
         <div className="relative overflow-hidden rounded-[2rem] border border-primary/30 bg-gradient-to-br from-[#1a2a12] via-[#0f1a2c] to-[#08111f] px-8 py-12 md:px-12">
           <h2 className="font-heading text-3xl font-bold tracking-tight md:text-4xl">
-            Esto es solo un mock visual.
+            Empezá en minutos.
           </h2>
           <p className="mt-3 max-w-lg text-muted-foreground">
-            Todavía no hay backend ni cuentas reales. Tocá el flujo de alta para sentir cómo se vería crear una tienda.
+            Creá cuenta, elegí nombre y dominio tocando botones, y listo. Wompi y Boxful ya van incluidos.
           </p>
           <Link
-            href="/demo"
+            href="/entrar"
             className="mt-8 inline-flex h-11 items-center rounded-full bg-primary px-7 font-extrabold text-primary-foreground transition hover:bg-[#ffd76a]"
           >
-            Abrir demo interactiva
+            Ir al panel
           </Link>
         </div>
       </section>
 
       <footer className="border-t border-white/10 px-5 py-8 text-center text-sm text-muted-foreground md:px-8">
-        Puesto · mock de concepto · El Salvador · sin datos reales
+        Puesto · El Salvador · dominio incluido en el plan
       </footer>
     </main>
   );

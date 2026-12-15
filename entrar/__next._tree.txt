@@ -1,6 +1,0 @@
-:HL["/Puesto/_next/static/chunks/1c63w_xu2cn_b.css","style"]
-:HL["/Puesto/_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/Puesto/_next/static/media/ccec9650a2860370-s.p.1n39pr48h_zbv.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-2:[["children",{"s":"__PAGE__","h":160}]]
-1:[["children",{"s":"entrar","h":96,"c":"$Q2"}]]
-0:{"b":"JnlpfyY0Zk8cxoKJz2LqO","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

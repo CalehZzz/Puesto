@@ -41,3 +41,16 @@ yarn-error.log*
 next-env.d.ts
 
 !.env.example
+
+# Static GH Pages export artifacts (use gh-pages branch / workflow)
+/index.html
+/index.txt
+/404.html
+/404/
+/_next/
+/_not-found/
+/demo/
+/entrar/
+/panel/
+/.nojekyll
+/__next*

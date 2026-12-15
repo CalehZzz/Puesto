@@ -16,10 +16,10 @@ export const secrets = {
     serviceRoleKey: () => read("SUPABASE_SERVICE_ROLE_KEY"),
   },
   wompi: {
-    publicKey: () => read("WOMPI_PUBLIC_KEY"),
-    privateKey: () => read("WOMPI_PRIVATE_KEY"),
-    integritySecret: () => read("WOMPI_INTEGRITY_SECRET"),
-    webhookSecret: () => read("WOMPI_WEBHOOK_SECRET"),
+    /** Wompi SV: App ID (= OAuth client_id) */
+    appId: () => read("WOMPI_APP_ID"),
+    /** Wompi SV: API Secret (= OAuth client_secret; also HMAC for webhooks) */
+    apiSecret: () => read("WOMPI_API_SECRET"),
   },
   boxful: {
     apiKey: () => read("BOXFUL_API_KEY"),
@@ -66,10 +66,8 @@ export function integrationStatus(): Record<
       ["SUPABASE_SERVICE_ROLE_KEY", secrets.supabase.serviceRoleKey()],
     ]),
     wompi: need([
-      ["WOMPI_PUBLIC_KEY", secrets.wompi.publicKey()],
-      ["WOMPI_PRIVATE_KEY", secrets.wompi.privateKey()],
-      ["WOMPI_INTEGRITY_SECRET", secrets.wompi.integritySecret()],
-      ["WOMPI_WEBHOOK_SECRET", secrets.wompi.webhookSecret()],
+      ["WOMPI_APP_ID", secrets.wompi.appId()],
+      ["WOMPI_API_SECRET", secrets.wompi.apiSecret()],
     ]),
     boxful: need([
       ["BOXFUL_API_KEY", secrets.boxful.apiKey()],

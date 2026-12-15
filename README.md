@@ -37,10 +37,8 @@ Pegá los valores en el formulario seguro de Cursor / [App Secrets](https://curs
 | `SUPABASE_URL` | Supabase → Project Settings → API → Project URL |
 | `SUPABASE_ANON_KEY` | mismo panel → `anon` `public` |
 | `SUPABASE_SERVICE_ROLE_KEY` | mismo panel → `service_role` (nunca en el browser) |
-| `WOMPI_PUBLIC_KEY` | Wompi SV sandbox → llave pública `pub_test_…` |
-| `WOMPI_PRIVATE_KEY` | Wompi → llave privada `prv_test_…` |
-| `WOMPI_INTEGRITY_SECRET` | Wompi → secreto de integridad / eventos |
-| `WOMPI_WEBHOOK_SECRET` | el secret que configures en el webhook de Wompi |
+| `WOMPI_APP_ID` | panel.wompi.sv → Aplicativos → App ID |
+| `WOMPI_API_SECRET` | mismo aplicativo → API Secret (también firma webhooks) |
 | `BOXFUL_API_KEY` | Boxful panel → API key sandbox |
 | `BOXFUL_API_SECRET` | Boxful → API secret / token companion |
 | `BOXFUL_WEBHOOK_SECRET` | secret del webhook de estados Boxful |

@@ -22,8 +22,9 @@ export const secrets = {
     apiSecret: () => read("WOMPI_API_SECRET"),
   },
   boxful: {
-    apiKey: () => read("BOXFUL_API_KEY"),
-    apiSecret: () => read("BOXFUL_API_SECRET"),
+    /** Many Boxful test portals issue email + password, not classic API keys. */
+    email: () => read("BOXFUL_EMAIL"),
+    password: () => read("BOXFUL_PASSWORD"),
     webhookSecret: () => read("BOXFUL_WEBHOOK_SECRET"),
   },
   cloudflare: {
@@ -70,9 +71,8 @@ export function integrationStatus(): Record<
       ["WOMPI_API_SECRET", secrets.wompi.apiSecret()],
     ]),
     boxful: need([
-      ["BOXFUL_API_KEY", secrets.boxful.apiKey()],
-      ["BOXFUL_API_SECRET", secrets.boxful.apiSecret()],
-      ["BOXFUL_WEBHOOK_SECRET", secrets.boxful.webhookSecret()],
+      ["BOXFUL_EMAIL", secrets.boxful.email()],
+      ["BOXFUL_PASSWORD", secrets.boxful.password()],
     ]),
     cloudflare: need([
       ["CLOUDFLARE_API_TOKEN", secrets.cloudflare.apiToken()],

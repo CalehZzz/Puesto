@@ -39,9 +39,9 @@ Pegá los valores en el formulario seguro de Cursor / [App Secrets](https://curs
 | `SUPABASE_SERVICE_ROLE_KEY` | mismo panel → `service_role` (nunca en el browser) |
 | `WOMPI_APP_ID` | panel.wompi.sv → Aplicativos → App ID |
 | `WOMPI_API_SECRET` | mismo aplicativo → API Secret (también firma webhooks) |
-| `BOXFUL_API_KEY` | Boxful panel → API key sandbox |
-| `BOXFUL_API_SECRET` | Boxful → API secret / token companion |
-| `BOXFUL_WEBHOOK_SECRET` | secret del webhook de estados Boxful |
+| `BOXFUL_EMAIL` | Boxful → Credenciales de prueba (correo) |
+| `BOXFUL_PASSWORD` | Boxful → Credenciales de prueba (contraseña) |
+| `BOXFUL_WEBHOOK_SECRET` | opcional, si el panel da secret de webhook |
 | `CLOUDFLARE_API_TOKEN` | Cloudflare → My Profile → API Tokens (Zone DNS + R2 si aplica) |
 | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare → overview del account |
 | `R2_ACCESS_KEY_ID` | R2 → Manage R2 API Tokens |

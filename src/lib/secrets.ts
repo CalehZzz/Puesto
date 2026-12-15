@@ -40,6 +40,9 @@ export const secrets = {
   email: {
     resendApiKey: () => read("RESEND_API_KEY"),
   },
+  hostinger: {
+    apiToken: () => read("HOSTINGER_API_TOKEN"),
+  },
 } as const;
 
 export type IntegrationId =
@@ -48,7 +51,8 @@ export type IntegrationId =
   | "boxful"
   | "cloudflare"
   | "r2"
-  | "email";
+  | "email"
+  | "hostinger";
 
 /** Which integrations have enough secrets to leave mock mode (booleans only). */
 export function integrationStatus(): Record<
@@ -85,5 +89,6 @@ export function integrationStatus(): Record<
       ["R2_ENDPOINT", secrets.r2.endpoint()],
     ]),
     email: need([["RESEND_API_KEY", secrets.email.resendApiKey()]]),
+    hostinger: need([["HOSTINGER_API_TOKEN", secrets.hostinger.apiToken()]]),
   };
 }

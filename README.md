@@ -20,25 +20,28 @@ Abrí [http://127.0.0.1:3847](http://127.0.0.1:3847).
 
 ## GitHub Pages
 
-El workflow `.github/workflows/pages.yml` exporta el sitio estático. En el repo: **Settings → Pages → Source → GitHub Actions**.
-
-Build local del export:
+Live: https://calehzzz.github.io/Puesto/
 
 ```bash
-npm run build:pages
+npm run build:pages   # genera out/ con basePath /Puesto
 ```
 
-## APIs para pruebas (cuenta plataforma, no del merchant)
+El workflow `.github/workflows/pages.yml` también despliega en push a `main`.
 
-Para salir del mock hacia sandbox real, necesitás credenciales de:
+## APIs para pruebas (cuenta de la plataforma)
 
-1. **Wompi (El Salvador)** — API pública + privada (sandbox), webhook secret; cobros a la cuenta de la plataforma.
-2. **Boxful** — API key + secret (o token) de sandbox; crear guías, tracking, webhooks de estado.
-3. **Registrar / DNS** — proveedor con API (p. ej. Cloudflare Registrar o similar) para comprar/apuntar `.com`/`.shop`; `.sv` suele ser manual o con partner.
-4. **Banco / liquidaciones** — datos de cuenta destino del merchant (no es API al inicio; basta CLABE/cuenta para mock de payouts) + más adelante Wompi payouts o transferencia batch.
-5. **Storage de medios** — S3-compatible o Cloudflare R2 (access key) para fotos de producto.
-6. **Email transaccional** — Resend / Postmark / SES (API key) para pedidos y tracking.
-7. **Postgres** — URL de conexión (Neon/Supabase/RDS) cuando deje de ser solo UI.
+Prioridad para sandbox:
+
+| # | Servicio | Qué pedir |
+|---|----------|-----------|
+| 1 | **Wompi SV** | llaves pública + privada sandbox, webhook secret |
+| 2 | **Boxful** | API key/token sandbox + URL de webhooks |
+| 3 | **DNS / dominios** | Cloudflare (o similar) API token; `.sv` casi siempre manual |
+| 4 | **Object storage** | R2/S3 access key (fotos de producto) |
+| 5 | **Email** | Resend/Postmark/SES API key |
+| 6 | **Postgres** | connection URL (Neon/Supabase/etc.) |
+
+Liquidaciones al merchant: al inicio basta cuenta bancaria (no API); payouts Wompi después.
 
 ## Nota
 

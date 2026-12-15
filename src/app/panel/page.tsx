@@ -10,14 +10,14 @@ import {
   BANKS,
   STORE_SUGGESTIONS,
   TLDS,
+  checkDomainsLocal,
   clearMerchant,
   loadMerchant,
   saveMerchant,
   slugify,
+  type DomainHit,
   type MerchantProfile,
 } from "@/lib/merchant";
-
-type DomainHit = { domain: string; available: boolean; reason?: string };
 
 export default function PanelPage() {
   const router = useRouter();
@@ -56,6 +56,7 @@ export default function PanelPage() {
     setChecking(true);
     setHits([]);
     patch({ tld });
+    let usedApi = false;
     try {
       const res = await fetch("/api/domains/check", {
         method: "POST",
@@ -65,13 +66,20 @@ export default function PanelPage() {
           tlds: [tld.replace(".", "")],
         }),
       });
-      const data = (await res.json()) as { results?: DomainHit[] };
-      setHits(data.results || []);
+      const contentType = res.headers.get("content-type") || "";
+      if (res.ok && contentType.includes("application/json")) {
+        const data = (await res.json()) as { results?: DomainHit[] };
+        if (data.results?.length) {
+          setHits(data.results);
+          usedApi = true;
+        }
+      }
     } catch {
-      setHits([{ domain: `${slug}${tld}`, available: true }]);
+      // GitHub Pages / static host — no API
     } finally {
       setChecking(false);
     }
+    if (!usedApi) setHits(checkDomainsLocal(slug, tld));
   }
 
   function logout() {

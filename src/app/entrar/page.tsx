@@ -5,7 +5,12 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { emptyMerchant, saveMerchant } from "@/lib/merchant";
+import {
+  emptyMerchant,
+  loginLocalAccount,
+  registerLocalAccount,
+  saveMerchant,
+} from "@/lib/merchant";
 
 type Mode = "entrar" | "crear";
 
@@ -17,41 +22,56 @@ export default function EntrarPage() {
   const [error, setError] = useState("");
   const [pending, startTransition] = useTransition();
 
+  function finish(nextEmail: string) {
+    saveMerchant(emptyMerchant(nextEmail));
+    router.push("/panel");
+  }
+
   function goDemo() {
     startTransition(() => {
-      saveMerchant(emptyMerchant("demo@puesto.app"));
-      router.push("/panel");
+      finish("demo@puesto.app");
     });
   }
 
   async function submit() {
     setError("");
-    const path = mode === "crear" ? "/api/auth/register" : "/api/auth/login";
+    const normalized = email.trim().toLowerCase();
+
+    // Prefer API when a real server is running; always fall back so Pages works.
     try {
+      const path = mode === "crear" ? "/api/auth/register" : "/api/auth/login";
       const res = await fetch(path, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email: normalized, password }),
       });
-      const data = (await res.json()) as {
-        error?: string;
-        message?: string;
-        email?: string;
-        needsConfirm?: boolean;
-      };
-      if (!res.ok) {
-        setError(data.message || "No se pudo continuar");
+      const contentType = res.headers.get("content-type") || "";
+      if (res.ok && contentType.includes("application/json")) {
+        const data = (await res.json()) as {
+          message?: string;
+          email?: string;
+          needsConfirm?: boolean;
+        };
+        if (data.needsConfirm) {
+          setError("Revisá tu correo para confirmar, o usá Entrar en demo.");
+          return;
+        }
+        finish(data.email || normalized);
         return;
       }
-      if (data.needsConfirm) {
-        setError("Revisá tu correo para confirmar la cuenta, o usá Entrar en demo.");
-        return;
-      }
-      saveMerchant(emptyMerchant(data.email || email));
-      router.push("/panel");
     } catch {
-      setError("Sin conexión. Probá Entrar en demo.");
+      // static host / offline → local
     }
+
+    const local =
+      mode === "crear"
+        ? registerLocalAccount(normalized, password)
+        : loginLocalAccount(normalized, password);
+    if (!local.ok) {
+      setError(local.message);
+      return;
+    }
+    finish(normalized);
   }
 
   return (
